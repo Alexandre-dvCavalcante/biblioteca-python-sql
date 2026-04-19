@@ -65,7 +65,6 @@ while True:
         cursor.execute("SELECT titulo FROM Biblioteca WHERE id_livro = ?", [id_devolucao])
         resultado = cursor.fetchone()
 
-        # CORREÇÃO AQUI: Este bloco 'if/else' inteiro foi empurrado para a direita
         if resultado != None:
             titulo_do_livro = resultado[0]
             cursor.execute("UPDATE Biblioteca SET id_aluno = NULL WHERE id_livro = ?", [id_devolucao])
@@ -81,7 +80,6 @@ while True:
         cursor.execute("SELECT titulo FROM Biblioteca WHERE id_livro = ?", [id_apagar])
         resultado = cursor.fetchone()
 
-        # CORREÇÃO AQUI: Este bloco 'if/else' inteiro também foi empurrado para a direita
         if resultado != None:
             titulo_do_livro = resultado[0]
             cursor.execute("DELETE FROM Biblioteca WHERE id_livro = ?", [id_apagar])
